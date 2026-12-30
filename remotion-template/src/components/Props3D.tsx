@@ -1,6 +1,18 @@
-import React from 'react';
+import React, { useMemo } from 'react';
+import { ThreeCanvas } from '@remotion/three';
+import * as THREE from 'three';
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import type { Palette } from './EditorialHeader';
+
+const StudioLights: React.FC = () => (
+  <>
+    <ambientLight intensity={0.65} />
+    <spotLight position={[0, 7, 5]} angle={0.55} penumbra={0.6} intensity={2.6} color="#ffffff" />
+    <directionalLight position={[-4, 4, 4]} intensity={1.1} color="#fff5ee" />
+    <pointLight position={[3, -2, 3]} intensity={1.2} color="#D40028" />
+    <pointLight position={[-3, -2, -2]} intensity={0.8} color="#99aabb" />
+  </>
+);
 
 export const SubjectCircleProp: React.FC<{ palette: Palette }> = ({ palette }) => {
   const frame = useCurrentFrame();
@@ -8,7 +20,7 @@ export const SubjectCircleProp: React.FC<{ palette: Palette }> = ({ palette }) =
 
   const pop = spring({ frame, fps, config: { damping: 14, stiffness: 140 } });
   const circleScale = interpolate(pop, [0, 1], [0.75, 1]);
-  const floatY = Math.sin(frame * 0.07) * 6;
+  const floatY = Math.sin(frame * 0.07) * 5;
 
   return (
     <div
@@ -25,81 +37,67 @@ export const SubjectCircleProp: React.FC<{ palette: Palette }> = ({ palette }) =
         pointerEvents: 'none',
       }}
     >
-      {/* Signature Crimson Red Circle */}
       {palette === 'cream' && (
         <div
           style={{
             position: 'absolute',
-            bottom: 90,
-            width: 740,
-            height: 740,
+            bottom: 85,
+            width: 760,
+            height: 760,
             borderRadius: '50%',
-            background: 'radial-gradient(circle at 38% 35%, #E82734, #C81420)',
-            boxShadow: '0 30px 90px rgba(217,30,42,0.28)',
+            background: 'radial-gradient(circle at 38% 35%, #E0002B, #B50020)',
+            boxShadow: '0 24px 80px rgba(195,0,38,0.28)',
             transform: `scale(${circleScale})`,
           }}
         />
       )}
 
-      {/* High-Contrast Monochrome Creator Bust SVG */}
       <svg
-        width="680"
-        height="760"
+        width="700"
+        height="780"
         viewBox="0 0 400 450"
         style={{
           position: 'relative',
           zIndex: 15,
           transform: `translateY(${floatY + (1 - pop) * 50}px)`,
-          filter: 'drop-shadow(0 20px 45px rgba(0,0,0,0.45))',
+          filter: 'drop-shadow(0 24px 48px rgba(0,0,0,0.48))',
         }}
       >
         <defs>
           <linearGradient id="bwBody" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#F4F4F4" />
-            <stop offset="100%" stopColor="#B8B8B8" />
+            <stop offset="0%" stopColor="#F5F5F5" />
+            <stop offset="100%" stopColor="#B2B2B2" />
           </linearGradient>
           <linearGradient id="bwSkin" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#D8D8D8" />
-            <stop offset="55%" stopColor="#9A9A9A" />
-            <stop offset="100%" stopColor="#4A4A4A" />
+            <stop offset="0%" stopColor="#DEDEDE" />
+            <stop offset="55%" stopColor="#949494" />
+            <stop offset="100%" stopColor="#424242" />
           </linearGradient>
           <linearGradient id="bwHair" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#2A2A2A" />
-            <stop offset="100%" stopColor="#0A0A0A" />
+            <stop offset="0%" stopColor="#262626" />
+            <stop offset="100%" stopColor="#080808" />
           </linearGradient>
         </defs>
-        {/* Shoulders / Sweatshirt */}
         <path
           d="M35 450 C35 335, 100 300, 158 292 L242 292 C300 300, 365 335, 365 450 Z"
           fill="url(#bwBody)"
         />
-        <path
-          d="M155 292 Q200 330 245 292"
-          fill="none"
-          stroke="#7A7A7A"
-          strokeWidth="6"
-        />
-        {/* Neck */}
+        <path d="M155 292 Q200 330 245 292" fill="none" stroke="#787878" strokeWidth="6" />
         <rect x="172" y="232" width="56" height="70" rx="22" fill="url(#bwSkin)" />
-        {/* Head */}
         <rect x="138" y="102" width="124" height="154" rx="58" fill="url(#bwSkin)" />
-        {/* Hair */}
         <path
           d="M135 155 C132 95, 168 72, 205 72 C246 72, 268 100, 264 155 C255 125, 232 114, 200 116 C168 118, 145 128, 135 155 Z"
           fill="url(#bwHair)"
         />
-        {/* Beard & Mustache */}
         <path
           d="M142 192 C144 238, 170 258, 200 258 C230 258, 256 238, 258 192 C246 210, 224 218, 200 218 C176 218, 154 210, 142 192 Z"
-          fill="#1B1B1B"
-          opacity="0.88"
+          fill="#1A1A1A"
+          opacity="0.9"
         />
-        {/* Eyes & Brows */}
         <path d="M158 158 Q172 150 186 157" stroke="#111" strokeWidth="5" fill="none" strokeLinecap="round" />
         <path d="M214 157 Q228 150 242 158" stroke="#111" strokeWidth="5" fill="none" strokeLinecap="round" />
         <circle cx="172" cy="170" r="6" fill="#111" />
         <circle cx="228" cy="170" r="6" fill="#111" />
-        {/* Lavalier Mic on collar */}
         <rect x="193" y="316" width="14" height="20" rx="5" fill="#1C1C1C" />
         <circle cx="200" cy="316" r="7" fill="#333" stroke="#777" strokeWidth="2" />
       </svg>
@@ -110,58 +108,76 @@ export const SubjectCircleProp: React.FC<{ palette: Palette }> = ({ palette }) =
 export const CinemaCameraProp: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const pop = spring({ frame, fps, config: { damping: 14, stiffness: 150 } });
-  const floatY = Math.sin(frame * 0.08) * 10;
-  const blink = Math.floor(frame / 10) % 2 === 0 ? 1 : 0.25;
+  const pop = spring({ frame, fps, config: { damping: 14, stiffness: 140 } });
+  const rotY = -0.55 + Math.sin(frame * 0.04) * 0.14;
+  const floatY = Math.sin(frame * 0.07) * 0.08;
+  const blink = Math.floor(frame / 9) % 2 === 0 ? 1 : 0.25;
 
   return (
-    <div
-      style={{
-        position: 'absolute',
-        top: 670,
-        left: 0,
-        right: 0,
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        zIndex: 15,
-        transform: `translateY(${floatY}px) scale(${interpolate(pop, [0, 1], [0.82, 1])})`,
-      }}
-    >
-      <svg width="560" height="440" viewBox="0 0 420 330" style={{ filter: 'drop-shadow(0 32px 60px rgba(0,0,0,0.65))' }}>
-        <defs>
-          <linearGradient id="camBody" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#3B3B40" />
-            <stop offset="100%" stopColor="#141418" />
-          </linearGradient>
-          <radialGradient id="redLens" cx="40%" cy="35%" r="60%">
-            <stop offset="0%" stopColor="#FF5A65" />
-            <stop offset="55%" stopColor="#C81020" />
-            <stop offset="100%" stopColor="#3A040A" />
-          </radialGradient>
-        </defs>
-        {/* Top Monitor */}
-        <rect x="165" y="25" width="110" height="68" rx="10" fill="#2A2A2E" stroke="#4A4A52" strokeWidth="3" />
-        <rect x="208" y="93" width="24" height="22" fill="#1E1E22" />
-        {/* Camera Body */}
-        <rect x="145" y="112" width="195" height="145" rx="22" fill="url(#camBody)" stroke="#4E4E56" strokeWidth="2" />
-        {/* Rails */}
-        <rect x="65" y="268" width="245" height="10" rx="5" fill="#787882" />
-        {/* Lens Barrel */}
-        <rect x="75" y="132" width="85" height="106" rx="12" fill="#242428" />
-        <ellipse cx="75" cy="185" rx="34" ry="54" fill="#141418" stroke="#D91E2A" strokeWidth="4" />
-        <ellipse cx="75" cy="185" rx="24" ry="40" fill="url(#redLens)" />
-        <ellipse cx="68" cy="170" rx="8" ry="12" fill="rgba(255,255,255,0.45)" />
-        {/* Side REC LED */}
-        <circle cx="295" cy="212" r="8" fill="#D91E2A" opacity={blink} />
-        <rect x="220" y="145" width="90" height="42" rx="8" fill="#18181C" />
-      </svg>
+    <div style={{ position: 'absolute', inset: 0, zIndex: 15, pointerEvents: 'none' }}>
+      <ThreeCanvas width={1080} height={1920} camera={{ position: [0, 0.2, 5.8], fov: 40 }}>
+        <StudioLights />
+        <group
+          position={[0, -0.35 + floatY, 0]}
+          rotation={[0.14, rotY, 0]}
+          scale={interpolate(pop, [0, 1], [0.75, 1.05])}
+        >
+          {/* Main Camera Body */}
+          <mesh position={[0.25, 0, 0]}>
+            <boxGeometry args={[1.65, 1.25, 1.15]} />
+            <meshStandardMaterial color="#1D1D22" roughness={0.45} metalness={0.35} />
+          </mesh>
+          {/* Top Handle + Monitor */}
+          <mesh position={[0.2, 0.98, 0]}>
+            <boxGeometry args={[0.95, 0.52, 0.16]} />
+            <meshStandardMaterial color="#25252B" roughness={0.4} metalness={0.4} />
+          </mesh>
+          <mesh position={[0.2, 0.68, 0]}>
+            <cylinderGeometry args={[0.08, 0.08, 0.3, 16]} />
+            <meshStandardMaterial color="#55555F" metalness={0.8} roughness={0.25} />
+          </mesh>
+          {/* Lens Barrel */}
+          <mesh position={[-0.95, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
+            <cylinderGeometry args={[0.52, 0.56, 0.95, 36]} />
+            <meshStandardMaterial color="#18181C" roughness={0.35} metalness={0.5} />
+          </mesh>
+          {/* Red Accent Ring */}
+          <mesh position={[-1.32, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
+            <torusGeometry args={[0.5, 0.04, 16, 40]} />
+            <meshStandardMaterial color="#D40028" roughness={0.25} metalness={0.4} />
+          </mesh>
+          {/* Glossy Red Lens Glass */}
+          <mesh position={[-1.42, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
+            <sphereGeometry args={[0.42, 32, 24, 0, Math.PI * 2, 0, Math.PI / 2]} />
+            <meshPhysicalMaterial
+              color="#C30026"
+              roughness={0.05}
+              metalness={0.1}
+              clearcoat={1}
+              clearcoatRoughness={0.05}
+            />
+          </mesh>
+          {/* Metallic Rails */}
+          <mesh position={[-0.1, -0.78, 0.32]} rotation={[0, 0, Math.PI / 2]}>
+            <cylinderGeometry args={[0.045, 0.045, 2.5, 16]} />
+            <meshStandardMaterial color="#9A9AA4" metalness={0.9} roughness={0.2} />
+          </mesh>
+          <mesh position={[-0.1, -0.78, -0.32]} rotation={[0, 0, Math.PI / 2]}>
+            <cylinderGeometry args={[0.045, 0.045, 2.5, 16]} />
+            <meshStandardMaterial color="#9A9AA4" metalness={0.9} roughness={0.2} />
+          </mesh>
+        </group>
+      </ThreeCanvas>
 
       {/* Blinking REC Indicator */}
       <div
         style={{
-          marginTop: 28,
+          position: 'absolute',
+          bottom: 340,
+          left: 0,
+          right: 0,
           display: 'flex',
+          justifyContent: 'center',
           alignItems: 'center',
           gap: 14,
           fontFamily: 'Cairo, sans-serif',
@@ -173,12 +189,12 @@ export const CinemaCameraProp: React.FC = () => {
       >
         <span
           style={{
-            width: 22,
-            height: 22,
+            width: 20,
+            height: 20,
             borderRadius: '50%',
-            backgroundColor: '#D91E2A',
+            backgroundColor: '#D40028',
             opacity: blink,
-            boxShadow: '0 0 18px #D91E2A',
+            boxShadow: '0 0 18px #D40028',
           }}
         />
         REC
@@ -190,58 +206,64 @@ export const CinemaCameraProp: React.FC = () => {
 export const CameraLensProp: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const pop = spring({ frame, fps, config: { damping: 14, stiffness: 150 } });
-  const rot = Math.sin(frame * 0.05) * 4;
+  const pop = spring({ frame, fps, config: { damping: 14, stiffness: 140 } });
+  const rotY = -0.38 + Math.sin(frame * 0.045) * 0.16;
 
   return (
-    <div
-      style={{
-        position: 'absolute',
-        top: 640,
-        left: 0,
-        right: 0,
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        zIndex: 15,
-      }}
-    >
-      {/* Concentric Editorial Rings */}
-      {[420, 560, 700].map((size, i) => (
+    <div style={{ position: 'absolute', inset: 0, zIndex: 15, pointerEvents: 'none' }}>
+      {/* Concentric Thin Editorial Rings */}
+      {[420, 580, 740, 900].map((size, i) => (
         <div
           key={i}
           style={{
             position: 'absolute',
+            top: '55%',
+            left: '50%',
             width: size,
             height: size,
+            marginLeft: -size / 2,
+            marginTop: -size / 2,
             borderRadius: '50%',
-            border: '1.5px solid rgba(17,17,17,0.14)',
-            transform: `scale(${interpolate(pop, [0, 1], [0.7, 1])})`,
+            border: '1.5px solid rgba(17,17,17,0.12)',
+            transform: `scale(${interpolate(pop, [0, 1], [0.75, 1])})`,
           }}
         />
       ))}
-      <svg
-        width="480"
-        height="480"
-        viewBox="0 0 360 360"
-        style={{
-          transform: `rotate(${rot}deg) scale(${interpolate(pop, [0, 1], [0.8, 1])})`,
-          filter: 'drop-shadow(0 28px 50px rgba(0,0,0,0.28))',
-        }}
-      >
-        <defs>
-          <radialGradient id="lensGlass" cx="42%" cy="38%" r="55%">
-            <stop offset="0%" stopColor="#FF4C58" />
-            <stop offset="55%" stopColor="#B80D1A" />
-            <stop offset="100%" stopColor="#1B0508" />
-          </radialGradient>
-        </defs>
-        <circle cx="180" cy="180" r="155" fill="#1C1C20" />
-        <circle cx="180" cy="180" r="138" fill="none" stroke="#D91E2A" strokeWidth="5" />
-        <circle cx="180" cy="180" r="118" fill="#2A2A30" stroke="#4A4A52" strokeWidth="3" />
-        <circle cx="180" cy="180" r="95" fill="url(#lensGlass)" />
-        <ellipse cx="148" cy="145" rx="22" ry="14" transform="rotate(-25 148 145)" fill="rgba(255,255,255,0.42)" />
-      </svg>
+      <ThreeCanvas width={1080} height={1920} camera={{ position: [0, 0, 5.4], fov: 40 }}>
+        <StudioLights />
+        <group
+          position={[0, -0.25, 0]}
+          rotation={[0.22, rotY, -0.1]}
+          scale={interpolate(pop, [0, 1], [0.78, 1.05])}
+        >
+          {/* Red Inner Ring Backlight */}
+          <mesh position={[0, 0, -0.4]} rotation={[Math.PI / 2, 0, 0]}>
+            <cylinderGeometry args={[1.05, 1.05, 0.1, 48]} />
+            <meshStandardMaterial color="#C30026" roughness={0.3} />
+          </mesh>
+          {/* Lens Barrel */}
+          <mesh rotation={[Math.PI / 2, 0, 0]}>
+            <cylinderGeometry args={[0.85, 0.92, 1.5, 48]} />
+            <meshStandardMaterial color="#1A1A1E" roughness={0.35} metalness={0.55} />
+          </mesh>
+          {/* Red Grip Band */}
+          <mesh position={[0, 0, 0.3]} rotation={[Math.PI / 2, 0, 0]}>
+            <cylinderGeometry args={[0.88, 0.88, 0.14, 48]} />
+            <meshStandardMaterial color="#D40028" roughness={0.25} />
+          </mesh>
+          {/* Front Glass */}
+          <mesh position={[0, 0, 0.72]} rotation={[Math.PI / 2, 0, 0]}>
+            <sphereGeometry args={[0.72, 36, 24, 0, Math.PI * 2, 0, Math.PI / 2]} />
+            <meshPhysicalMaterial
+              color="#B80022"
+              roughness={0.04}
+              metalness={0.1}
+              clearcoat={1}
+              clearcoatRoughness={0.04}
+            />
+          </mesh>
+        </group>
+      </ThreeCanvas>
     </div>
   );
 };
@@ -250,7 +272,7 @@ export const VideoCardProp: React.FC<{ variant: 'close' | '4k' }> = ({ variant }
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const pop = spring({ frame, fps, config: { damping: 14, stiffness: 150 } });
-  const progress = interpolate(frame, [0, 42], [0.1, 0.72], { extrapolateRight: 'clamp' });
+  const progress = interpolate(frame, [0, 48], [0.08, 0.74], { extrapolateRight: 'clamp' });
 
   return (
     <div
@@ -272,7 +294,7 @@ export const VideoCardProp: React.FC<{ variant: 'close' | '4k' }> = ({ variant }
           borderRadius: 36,
           background: 'linear-gradient(145deg, #2B2420, #121010)',
           border: variant === '4k' ? '14px solid #141416' : '2px solid rgba(255,255,255,0.18)',
-          boxShadow: '0 32px 80px rgba(0,0,0,0.35)',
+          boxShadow: '0 32px 80px rgba(0,0,0,0.38)',
           position: 'relative',
           overflow: 'hidden',
           display: 'flex',
@@ -280,29 +302,26 @@ export const VideoCardProp: React.FC<{ variant: 'close' | '4k' }> = ({ variant }
           justifyContent: 'center',
         }}
       >
-        {/* Warm studio ambient glow inside card */}
         <div
           style={{
             position: 'absolute',
             inset: 0,
-            background: 'radial-gradient(circle at 30% 30%, rgba(217,120,60,0.28), transparent 65%)',
+            background: 'radial-gradient(circle at 30% 30%, rgba(217,120,60,0.32), transparent 65%)',
           }}
         />
-        {/* Stylized creator silhouette inside card */}
         <svg width="460" height="480" viewBox="0 0 300 320" style={{ zIndex: 2 }}>
           <path d="M40 320 C45 230, 95 210, 150 210 C205 210, 255 230, 260 320 Z" fill="#E8E4DC" />
           <circle cx="150" cy="130" r="54" fill="#C9A286" />
           <path d="M98 118 C100 72, 130 62, 155 62 C185 62, 204 82, 202 118 C186 96, 120 96, 98 118 Z" fill="#18181A" />
         </svg>
 
-        {/* Top-Right Badge: Red X or 4K */}
         <div
           style={{
             position: 'absolute',
             top: 32,
             right: 32,
             zIndex: 5,
-            backgroundColor: '#D91E2A',
+            backgroundColor: '#D40028',
             color: '#FFFFFF',
             fontFamily: 'Cairo, sans-serif',
             fontWeight: 900,
@@ -313,51 +332,19 @@ export const VideoCardProp: React.FC<{ variant: 'close' | '4k' }> = ({ variant }
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            boxShadow: '0 8px 24px rgba(217,30,42,0.45)',
+            boxShadow: '0 8px 24px rgba(212,0,40,0.45)',
           }}
         >
           {variant === 'close' ? '✕' : '4K'}
         </div>
 
-        {/* Bottom Progress Bar for close variant */}
         {variant === 'close' && (
-          <div
-            style={{
-              position: 'absolute',
-              bottom: 34,
-              left: 40,
-              right: 40,
-              zIndex: 5,
-            }}
-          >
-            <div
-              style={{
-                color: '#FFFFFF',
-                fontFamily: 'Cairo, sans-serif',
-                fontSize: 24,
-                fontWeight: 700,
-                marginBottom: 10,
-              }}
-            >
+          <div style={{ position: 'absolute', bottom: 34, left: 40, right: 40, zIndex: 5 }}>
+            <div style={{ color: '#FFFFFF', fontFamily: 'Cairo, sans-serif', fontSize: 24, fontWeight: 700, marginBottom: 10 }}>
               0:02
             </div>
-            <div
-              style={{
-                width: '100%',
-                height: 8,
-                borderRadius: 99,
-                backgroundColor: 'rgba(255,255,255,0.28)',
-                overflow: 'hidden',
-              }}
-            >
-              <div
-                style={{
-                  width: `${progress * 100}%`,
-                  height: '100%',
-                  backgroundColor: '#D91E2A',
-                  borderRadius: 99,
-                }}
-              />
+            <div style={{ width: '100%', height: 8, borderRadius: 99, backgroundColor: 'rgba(255,255,255,0.28)', overflow: 'hidden' }}>
+              <div style={{ width: `${progress * 100}%`, height: '100%', backgroundColor: '#D40028', borderRadius: 99 }} />
             </div>
           </div>
         )}
@@ -369,85 +356,49 @@ export const VideoCardProp: React.FC<{ variant: 'close' | '4k' }> = ({ variant }
 export const ThreePedestalsProp: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-
-  const items = [
-    { label: 'الصوت', color: '#E8E4DC', icon: 'mic', delay: 2, height: 340 },
-    { label: 'الهوك', color: '#D91E2A', icon: 'hook', delay: 0, height: 430 },
-    { label: 'السرد', color: '#E8E4DC', icon: 'clap', delay: 4, height: 340 },
-  ];
+  const pop = spring({ frame, fps, config: { damping: 14, stiffness: 130 } });
+  const yShift = interpolate(pop, [0, 1], [-1.2, 0]);
 
   return (
-    <div
-      style={{
-        position: 'absolute',
-        bottom: 0,
-        left: 40,
-        right: 40,
-        height: 860,
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'flex-end',
-        gap: 32,
-        zIndex: 15,
-      }}
-    >
-      {items.map((item, idx) => {
-        const p = spring({ frame: Math.max(0, frame - item.delay), fps, config: { damping: 14, stiffness: 140 } });
-        const y = interpolate(p, [0, 1], [180, 0]);
-        return (
-          <div
-            key={idx}
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              transform: `translateY(${y}px)`,
-            }}
-          >
-            {/* Floating Icon Above Pedestal */}
-            <div style={{ marginBottom: 24, fontSize: 96, filter: 'drop-shadow(0 16px 28px rgba(0,0,0,0.5))' }}>
-              {item.icon === 'hook' ? (
-                <svg width="110" height="150" viewBox="0 0 100 140">
-                  <path
-                    d="M50 10 L50 85 C50 115, 18 115, 18 85 C18 72, 26 65, 32 72"
-                    fill="none"
-                    stroke="#D91E2A"
-                    strokeWidth="14"
-                    strokeLinecap="round"
-                  />
-                  <circle cx="50" cy="14" r="9" fill="none" stroke="#D91E2A" strokeWidth="6" />
-                </svg>
-              ) : item.icon === 'mic' ? (
-                <svg width="100" height="130" viewBox="0 0 100 130">
-                  <rect x="30" y="12" width="40" height="65" rx="20" fill="#B8B8C0" stroke="#444" strokeWidth="4" />
-                  <rect x="44" y="82" width="12" height="32" fill="#444" />
-                  <rect x="25" y="110" width="50" height="10" rx="5" fill="#D91E2A" />
-                </svg>
-              ) : (
-                <svg width="120" height="110" viewBox="0 0 120 110">
-                  <rect x="12" y="34" width="96" height="64" rx="8" fill="#1E1E24" stroke="#FFF" strokeWidth="3" />
-                  <rect x="12" y="14" width="96" height="22" rx="5" fill="#D91E2A" transform="rotate(-10 12 34)" />
-                  <polygon points="52,54 52,80 74,67" fill="#D91E2A" />
-                </svg>
-              )}
-            </div>
-            {/* Cylindrical Pedestal */}
-            <div
-              style={{
-                width: 220,
-                height: item.height,
-                borderTopLeftRadius: 28,
-                borderTopRightRadius: 28,
-                background:
-                  item.color === '#D91E2A'
-                    ? 'linear-gradient(90deg, #A1111C, #E82734 45%, #8C0D16)'
-                    : 'linear-gradient(90deg, #BDB8AE, #F2EFE9 45%, #9E988E)',
-                boxShadow: '0 -10px 40px rgba(0,0,0,0.45)',
-              }}
-            />
-          </div>
-        );
-      })}
+    <div style={{ position: 'absolute', inset: 0, zIndex: 15, pointerEvents: 'none' }}>
+      <ThreeCanvas width={1080} height={1920} camera={{ position: [0, 0.5, 6.6], fov: 42 }}>
+        <StudioLights />
+        <group position={[0, -1.25 + yShift, 0]}>
+          {/* Left Pedestal (White) + Mic */}
+          <mesh position={[-1.45, -0.3, 0]}>
+            <cylinderGeometry args={[0.52, 0.56, 2.2, 36]} />
+            <meshStandardMaterial color="#E6E2D8" roughness={0.35} />
+          </mesh>
+          <mesh position={[-1.45, 1.15, 0]}>
+            <capsuleGeometry args={[0.22, 0.35, 12, 24]} />
+            <meshStandardMaterial color="#C8C8D0" metalness={0.7} roughness={0.25} />
+          </mesh>
+
+          {/* Center Pedestal (Crimson) + Hook */}
+          <mesh position={[0, 0.05, 0.25]}>
+            <cylinderGeometry args={[0.56, 0.6, 2.9, 36]} />
+            <meshStandardMaterial color="#C80024" roughness={0.25} metalness={0.15} />
+          </mesh>
+          <mesh position={[0, 1.95, 0.25]} rotation={[0, 0, Math.PI]}>
+            <torusGeometry args={[0.24, 0.06, 16, 32, Math.PI * 1.4]} />
+            <meshPhysicalMaterial color="#E00028" clearcoat={1} roughness={0.1} />
+          </mesh>
+
+          {/* Right Pedestal (White) + Clapperboard */}
+          <mesh position={[1.45, -0.3, 0]}>
+            <cylinderGeometry args={[0.52, 0.56, 2.2, 36]} />
+            <meshStandardMaterial color="#E6E2D8" roughness={0.35} />
+          </mesh>
+          <mesh position={[1.45, 1.15, 0]} rotation={[0, -0.2, 0]}>
+            <boxGeometry args={[0.72, 0.52, 0.14]} />
+            <meshStandardMaterial color="#1E1E24" roughness={0.4} />
+          </mesh>
+          <mesh position={[1.45, 1.15, 0.09]} rotation={[0, -0.2, 0]}>
+            <boxGeometry args={[0.28, 0.2, 0.04]} />
+            <meshStandardMaterial color="#D40028" roughness={0.25} />
+          </mesh>
+        </group>
+      </ThreeCanvas>
     </div>
   );
 };
@@ -456,42 +407,35 @@ export const RedHookProp: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const pop = spring({ frame, fps, config: { damping: 12, stiffness: 130 } });
-  const swing = Math.sin(frame * 0.08) * 3;
+  const swing = Math.sin(frame * 0.08) * 0.08;
 
   return (
-    <div
-      style={{
-        position: 'absolute',
-        top: 480,
-        left: 0,
-        right: 0,
-        display: 'flex',
-        justifyContent: 'center',
-        zIndex: 15,
-        transformOrigin: 'top center',
-        transform: `rotate(${swing}deg) translateY(${(1 - pop) * -140}px)`,
-      }}
-    >
-      <svg width="360" height="760" viewBox="0 0 240 500" style={{ filter: 'drop-shadow(0 24px 40px rgba(0,0,0,0.22))' }}>
-        <defs>
-          <linearGradient id="hookGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#FF525E" />
-            <stop offset="50%" stopColor="#D91E2A" />
-            <stop offset="100%" stopColor="#850B14" />
-          </linearGradient>
-        </defs>
-        {/* Hanging Wire */}
-        <line x1="145" y1="0" x2="145" y2="165" stroke="#555" strokeWidth="4" />
-        {/* Hook */}
-        <circle cx="145" cy="180" r="18" fill="none" stroke="url(#hookGrad)" strokeWidth="14" />
-        <path
-          d="M145 198 L145 360 C145 435, 55 435, 55 355 C55 315, 76 290, 95 315"
-          fill="none"
-          stroke="url(#hookGrad)"
-          strokeWidth="34"
-          strokeLinecap="round"
-        />
-      </svg>
+    <div style={{ position: 'absolute', inset: 0, zIndex: 15, pointerEvents: 'none' }}>
+      <ThreeCanvas width={1080} height={1920} camera={{ position: [0, 0, 5.8], fov: 40 }}>
+        <StudioLights />
+        <group position={[0, interpolate(pop, [0, 1], [1.4, -0.35]), 0]} rotation={[0, 0.25, swing]}>
+          {/* Steel Wire */}
+          <mesh position={[0.35, 1.7, 0]}>
+            <cylinderGeometry args={[0.018, 0.018, 2.6, 12]} />
+            <meshStandardMaterial color="#777777" metalness={0.8} roughness={0.2} />
+          </mesh>
+          {/* Eyelet */}
+          <mesh position={[0.35, 0.45, 0]}>
+            <torusGeometry args={[0.14, 0.05, 16, 32]} />
+            <meshPhysicalMaterial color="#D40028" clearcoat={1} roughness={0.08} />
+          </mesh>
+          {/* Vertical Shank */}
+          <mesh position={[0.35, -0.15, 0]}>
+            <cylinderGeometry args={[0.11, 0.11, 1.1, 24]} />
+            <meshPhysicalMaterial color="#D40028" clearcoat={1} roughness={0.08} />
+          </mesh>
+          {/* Hook Curve */}
+          <mesh position={[-0.08, -0.68, 0]} rotation={[0, 0, Math.PI]}>
+            <torusGeometry args={[0.43, 0.11, 24, 48, Math.PI * 1.28]} />
+            <meshPhysicalMaterial color="#D40028" clearcoat={1} roughness={0.08} />
+          </mesh>
+        </group>
+      </ThreeCanvas>
     </div>
   );
 };
@@ -499,33 +443,37 @@ export const RedHookProp: React.FC = () => {
 export const ClapperboardProp: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const pop = spring({ frame, fps, config: { damping: 14, stiffness: 160 } });
-  const clapAngle = interpolate(pop, [0, 1], [-24, -6]);
+  const pop = spring({ frame, fps, config: { damping: 14, stiffness: 150 } });
+  const clapAngle = interpolate(pop, [0, 1], [0.35, 0.08]);
 
   return (
-    <div
-      style={{
-        position: 'absolute',
-        top: 720,
-        left: 0,
-        right: 0,
-        display: 'flex',
-        justifyContent: 'center',
-        zIndex: 15,
-        transform: `scale(${interpolate(pop, [0, 1], [0.82, 1])})`,
-      }}
-    >
-      <svg width="580" height="460" viewBox="0 0 360 280" style={{ filter: 'drop-shadow(0 30px 60px rgba(0,0,0,0.6))' }}>
-        <g transform={`rotate(${clapAngle} 40 78)`}>
-          <rect x="40" y="34" width="280" height="38" rx="6" fill="#1C1C22" stroke="#FFF" strokeWidth="3" />
-          <polygon points="75,34 105,34 85,72 55,72" fill="#FFF" />
-          <polygon points="145,34 175,34 155,72 125,72" fill="#FFF" />
-          <polygon points="215,34 245,34 225,72 195,72" fill="#FFF" />
-        </g>
-        <rect x="40" y="76" width="280" height="175" rx="14" fill="#1A1A20" stroke="#555" strokeWidth="3" />
-        <rect x="200" y="135" width="90" height="60" rx="12" fill="#D91E2A" />
-        <polygon points="236,152 236,178 260,165" fill="#FFFFFF" />
-      </svg>
+    <div style={{ position: 'absolute', inset: 0, zIndex: 15, pointerEvents: 'none' }}>
+      <ThreeCanvas width={1080} height={1920} camera={{ position: [0, 0.1, 5.6], fov: 40 }}>
+        <StudioLights />
+        <group
+          position={[0, -0.4, 0]}
+          rotation={[0.08, -0.22, 0]}
+          scale={interpolate(pop, [0, 1], [0.78, 1.05])}
+        >
+          {/* Main Board */}
+          <mesh position={[0, -0.25, 0]}>
+            <boxGeometry args={[2.1, 1.4, 0.18]} />
+            <meshStandardMaterial color="#1B1B20" roughness={0.45} metalness={0.2} />
+          </mesh>
+          {/* Red Play Badge */}
+          <mesh position={[0.4, -0.25, 0.11]}>
+            <boxGeometry args={[0.68, 0.48, 0.05]} />
+            <meshStandardMaterial color="#D40028" roughness={0.25} />
+          </mesh>
+          {/* Top Clapper Arm */}
+          <group position={[-1.05, 0.55, 0]} rotation={[0, 0, clapAngle]}>
+            <mesh position={[1.05, 0.12, 0]}>
+              <boxGeometry args={[2.1, 0.24, 0.18]} />
+              <meshStandardMaterial color="#E6E2D8" roughness={0.3} />
+            </mesh>
+          </group>
+        </group>
+      </ThreeCanvas>
     </div>
   );
 };
@@ -533,66 +481,56 @@ export const ClapperboardProp: React.FC = () => {
 export const StudioMicWaveProp: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const pop = spring({ frame, fps, config: { damping: 14, stiffness: 150 } });
+  const pop = spring({ frame, fps, config: { damping: 14, stiffness: 140 } });
   const bars = [0.4, 0.75, 0.55, 0.95, 0.65, 0.85, 0.45, 0.9, 0.6, 0.7, 0.35];
 
   return (
-    <div
-      style={{
-        position: 'absolute',
-        bottom: 0,
-        left: 0,
-        right: 0,
-        height: 820,
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        zIndex: 15,
-      }}
-    >
-      {/* Animated Audio Waveform Behind Mic */}
+    <div style={{ position: 'absolute', inset: 0, zIndex: 15, pointerEvents: 'none' }}>
+      {/* Animated Audio Waveform Behind 3D Mic */}
       <div
         style={{
           position: 'absolute',
+          bottom: 240,
+          left: 0,
+          right: 0,
           display: 'flex',
+          justifyContent: 'center',
           alignItems: 'center',
           gap: 18,
-          opacity: 0.45,
+          opacity: 0.42,
         }}
       >
         {bars.map((base, i) => {
-          const h = 110 + Math.abs(Math.sin(frame * 0.24 + i * 0.8)) * 280 * base;
-          return (
-            <div
-              key={i}
-              style={{
-                width: 18,
-                height: h,
-                borderRadius: 99,
-                backgroundColor: '#FFFFFF',
-              }}
-            />
-          );
+          const h = 100 + Math.abs(Math.sin(frame * 0.24 + i * 0.8)) * 280 * base;
+          return <div key={i} style={{ width: 18, height: h, borderRadius: 99, backgroundColor: '#FFFFFF' }} />;
         })}
       </div>
 
-      {/* 3D Studio Microphone */}
-      <svg
-        width="340"
-        height="620"
-        viewBox="0 0 220 400"
-        style={{
-          zIndex: 18,
-          transform: `translateY(${(1 - pop) * 90}px)`,
-          filter: 'drop-shadow(0 28px 50px rgba(0,0,0,0.45))',
-        }}
-      >
-        <rect x="60" y="30" width="100" height="175" rx="50" fill="#E6E6EA" stroke="#333" strokeWidth="6" />
-        <rect x="60" y="130" width="100" height="75" rx="14" fill="#1C1C20" />
-        <circle cx="110" cy="166" r="10" fill="#D91E2A" />
-        <path d="M40 140 C40 235, 180 235, 180 140" fill="none" stroke="#888" strokeWidth="10" />
-        <rect x="102" y="230" width="16" height="170" fill="#222" />
-      </svg>
+      <ThreeCanvas width={1080} height={1920} camera={{ position: [0, 0, 5.6], fov: 40 }}>
+        <StudioLights />
+        <group position={[0, -0.55 + (1 - pop) * -0.8, 0]} rotation={[0.08, 0.22, 0]}>
+          {/* Mic Grille Capsule */}
+          <mesh position={[0, 0.45, 0]}>
+            <capsuleGeometry args={[0.45, 0.65, 16, 32]} />
+            <meshStandardMaterial color="#DCDCE2" metalness={0.85} roughness={0.22} />
+          </mesh>
+          {/* Lower Dark Collar */}
+          <mesh position={[0, -0.05, 0]}>
+            <cylinderGeometry args={[0.46, 0.42, 0.45, 32]} />
+            <meshStandardMaterial color="#18181C" roughness={0.4} metalness={0.4} />
+          </mesh>
+          {/* Red Indicator Button */}
+          <mesh position={[0, -0.05, 0.44]}>
+            <sphereGeometry args={[0.07, 16, 16]} />
+            <meshStandardMaterial color="#D40028" emissive="#D40028" emissiveIntensity={0.6} />
+          </mesh>
+          {/* Stand Pole */}
+          <mesh position={[0, -0.9, 0]}>
+            <cylinderGeometry args={[0.07, 0.07, 1.4, 16]} />
+            <meshStandardMaterial color="#2A2A30" metalness={0.7} roughness={0.3} />
+          </mesh>
+        </group>
+      </ThreeCanvas>
     </div>
   );
 };
@@ -601,35 +539,47 @@ export const GlossyHeartProp: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const pop = spring({ frame, fps, config: { damping: 12, stiffness: 140 } });
-  const beat = 1 + Math.sin(frame * 0.18) * 0.035;
+  const beat = 1 + Math.sin(frame * 0.18) * 0.04;
+  const rotY = Math.sin(frame * 0.05) * 0.22;
+
+  const heartGeo = useMemo(() => {
+    const shape = new THREE.Shape();
+    shape.moveTo(0, 0.35);
+    shape.bezierCurveTo(0, 0.55, -0.45, 0.9, -0.85, 0.55);
+    shape.bezierCurveTo(-1.2, 0.2, -1.0, -0.45, 0, -1.05);
+    shape.bezierCurveTo(1.0, -0.45, 1.2, 0.2, 0.85, 0.55);
+    shape.bezierCurveTo(0.45, 0.9, 0, 0.55, 0, 0.35);
+    const geo = new THREE.ExtrudeGeometry(shape, {
+      depth: 0.45,
+      bevelEnabled: true,
+      bevelSegments: 10,
+      steps: 2,
+      bevelSize: 0.16,
+      bevelThickness: 0.18,
+    });
+    geo.center();
+    return geo;
+  }, []);
 
   return (
-    <div
-      style={{
-        position: 'absolute',
-        top: 670,
-        left: 0,
-        right: 0,
-        display: 'flex',
-        justifyContent: 'center',
-        zIndex: 15,
-        transform: `scale(${interpolate(pop, [0, 1], [0.7, 1]) * beat})`,
-      }}
-    >
-      <svg width="560" height="520" viewBox="0 0 320 300" style={{ filter: 'drop-shadow(0 36px 65px rgba(217,30,42,0.38))' }}>
-        <defs>
-          <radialGradient id="heartGrad" cx="35%" cy="30%" r="70%">
-            <stop offset="0%" stopColor="#FF6B75" />
-            <stop offset="45%" stopColor="#D91E2A" />
-            <stop offset="100%" stopColor="#7E0710" />
-          </radialGradient>
-        </defs>
-        <path
-          d="M160 272 C160 272, 28 190, 28 100 C28 54, 65 24, 106 24 C132 24, 150 38, 160 56 C170 38, 188 24, 214 24 C255 24, 292 54, 292 100 C292 190, 160 272, 160 272 Z"
-          fill="url(#heartGrad)"
-        />
-        <ellipse cx="98" cy="82" rx="28" ry="14" transform="rotate(-35 98 82)" fill="rgba(255,255,255,0.45)" />
-      </svg>
+    <div style={{ position: 'absolute', inset: 0, zIndex: 15, pointerEvents: 'none' }}>
+      <ThreeCanvas width={1080} height={1920} camera={{ position: [0, 0, 5.4], fov: 40 }}>
+        <StudioLights />
+        <mesh
+          geometry={heartGeo}
+          position={[0, -0.35, 0]}
+          rotation={[0.08, rotY, 0]}
+          scale={interpolate(pop, [0, 1], [0.65, 1.08]) * beat}
+        >
+          <meshPhysicalMaterial
+            color="#D40028"
+            roughness={0.08}
+            metalness={0.05}
+            clearcoat={1}
+            clearcoatRoughness={0.06}
+          />
+        </mesh>
+      </ThreeCanvas>
     </div>
   );
 };
