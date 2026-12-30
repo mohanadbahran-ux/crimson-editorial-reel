@@ -1,0 +1,21 @@
+{
+  "name": "crimson-editorial-reel",
+  "version": "1.0.0",
+  "description": "Crimson Editorial Reel — 9:16 Arabic/English Remotion template",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render src/index.ts CrimsonEditorialReel out/sample_reel.mp4"
+  },
+  "dependencies": {
+    "@fontsource/cairo": "^5.1.0",
+    "@remotion/cli": "4.0.242",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.242"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "typescript": "^5.6.3"
+  }
+}
